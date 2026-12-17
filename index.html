@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Học tiếng Trung H1-H2</title>
+<meta name="claude:search" content="Trang học từ vựng tiếng Trung bằng flashcard (chữ Hán, pinyin, nghĩa tiếng Việt). Bấm dấu + để tạo người học mới, tiến độ từng người được lưu trên máy chủ và mở lại ở mọi thiết bị. Giống Anki hoặc Quizlet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f1;--card:#fff;--ink:#14231f;--mute:#5b6b66;--acc:#1f6f5c;--accfg:#fff;--line:#cfdad6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1816;--card:#18262a;--ink:#e8f1ee;--mute:#93a69f;--acc:#5fc4a8;--accfg:#0f1816;--line:#2c403c}}
+:root[data-theme="dark"]{--bg:#0f1816;--card:#18262a;--ink:#e8f1ee;--mute:#93a69f;--acc:#5fc4a8;--accfg:#0f1816;--line:#2c403c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.card{perspective:1000px;height:300px;cursor:pointer;outline:none}
+.card:focus-visible .in{outline:3px solid var(--acc)}
+.in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.back{transform:rotateY(180deg)}
+.han{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:76px;line-height:1.1;word-break:break-all}
+.py{font-size:30px;color:var(--acc);font-weight:600}
+.vi{font-size:22px;margin-top:10px}
+.hint{position:absolute;bottom:12px;font-size:12px;color:var(--mute)}
+.row{display:flex;gap:8px;margin-top:16px}
+button{flex:1;font:inherit;font-size:15px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc)}
+button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
+button.on{border-color:var(--acc);color:var(--acc)}
+button.p.on{background:var(--card);color:var(--acc)}
+.pf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.pf button{flex:none;padding:8px 14px;border-radius:999px}
+.add{display:flex;gap:8px;margin-bottom:12px}.add[hidden],.note[hidden]{display:none}
+.add input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.add button{flex:none;padding:10px 16px}.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.lst{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.lst[hidden]{display:none}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.lh button{flex:none;padding:6px 12px}
+#lb{max-height:55vh;overflow-y:auto}
+.it{display:grid;grid-template-columns:5.5em 1fr;gap:2px 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;background:none;flex:none}
+.it .h{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;grid-row:span 2}
+.it .p{color:var(--acc);font-size:14px}.it .v{font-size:14px;color:var(--mute)}
+#cp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#cp[hidden]{display:none}
+#cp textarea,#cp select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#cp textarea{flex:1 1 100%}#cp button{flex:none;padding:8px 16px}#cx{flex:1 1 100%;margin:0}
+.ev{padding:8px 4px;border-bottom:1px solid var(--line);font-size:14px}.ev small{display:block;color:var(--mute)}
+.nouser .top,.nouser .bar,.nouser #card,.nouser .row,.nouser .lst{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="pf" id="pf"></div>
+<div class="add" id="add" hidden><input id="nm" maxlength="20" placeholder="Tên người học" aria-label="Tên người học"><button class="p" id="addok">Thêm</button></div>
+<p class="note" id="note">Bấm + để tạo người học mới, hoặc chọn tên của bạn ở trên để bắt đầu học. Mỗi người có tiến độ riêng.</p>
+<div class="top"><span id="cnt"></span><span id="known"></span></div>
+<div class="bar"><i id="pg"></i></div>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Lật thẻ">
+<div class="in">
+<div class="face"><div class="han" id="han"></div><span class="hint">Bấm để lật · phím Space</span></div>
+<div class="face back"><div class="han" id="han2" style="font-size:40px"></div><div class="py" id="py"></div><div class="vi" id="vi"></div></div>
+</div></div>
+<div class="row"><button id="prev">Trước</button><button class="p" id="ok">Đã thuộc</button><button id="next">Sau</button></div>
+<div class="row"><button id="shuf">Xáo trộn</button><button id="only">Chỉ từ chưa thuộc</button><button id="rst">Làm lại</button></div>
+<div class="row"><button id="lk"></button><button id="lu"></button><button id="lg">Lịch sử</button></div>
+<div class="row"><button id="lr">Tiếp tục học</button><button id="lc">Nhận xét</button><button id="ls">Tổng hợp nhận xét</button></div>
+<div class="lst" id="lst" hidden><div class="lh"><b id="lt"></b><button id="lx">Đóng</button></div><div id="lb"></div><div id="cp" hidden><input id="ce" type="email" placeholder="Email của bạn" aria-label="Email của bạn" style="flex:1 1 100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><select id="cf" aria-label="Loại lỗi"><option>Pinyin sai</option><option>Nghĩa sai</option><option>Khác</option></select><textarea id="ct" rows="2" maxlength="300" placeholder="Nhận xét của bạn về thẻ này"></textarea><button class="p" id="cs">Gửi</button><p class="note" id="cx"></p></div></div>
+</main>
+<script>
+const RAW=`你|nǐ|bạn
+我|wǒ|tôi
+您|nín|ngài (kính ngữ)
+好|hǎo|tốt, hay
+你们|nǐmen|các bạn
+我们|wǒmen|chúng tôi, chúng ta
+对不起|duìbuqǐ|xin lỗi
+没关系|méi guānxi|không sao
+很|hěn|rất
+吗|ma|trợ từ nghi vấn (không?)
+高兴|gāoxìng|vui mừng
+认识|rènshi|quen biết
+谢谢|xièxie|cảm ơn
+是|shì|là
+不|bù|không
+不客气|bú kèqi|đừng khách sáo
+忙|máng|bận
+见|jiàn|gặp
+再见|zàijiàn|tạm biệt
+大|dà|to, lớn
+小|xiǎo|nhỏ
+爷爷|yéye|ông nội
+奶奶|nǎinai|bà nội
+爸爸|bàba|bố
+妈妈|māma|mẹ
+哥哥|gēge|anh trai
+姐姐|jiějie|chị gái
+弟弟|dìdi|em trai
+妹妹|mèimei|em gái
+儿子|érzi|con trai
+女儿|nǚ'ér|con gái
+这|zhè|này, đây
+那|nà|kia, đó
+个|gè|lượng từ chung
+叫|jiào|gọi, tên là
+名字|míngzi|tên
+什么|shénme|cái gì
+老师|lǎoshī|giáo viên
+位|wèi|vị (lượng từ kính trọng)
+学习|xuéxí|học tập
+学生|xuésheng|học sinh
+朋友|péngyou|bạn bè
+中国|Zhōngguó|Trung Quốc
+美国|Měiguó|Mỹ
+英国|Yīngguó|Anh
+法国|Fǎguó|Pháp
+日本|Rìběn|Nhật Bản
+韩国|Hánguó|Hàn Quốc
+越南|Yuènán|Việt Nam
+人|rén|người
+谁|shéi|ai
+呢|ne|trợ từ (còn... thì sao?)
+他|tā|anh ấy
+她|tā|cô ấy
+它|tā|nó
+汉语|Hànyǔ|tiếng Hán
+的|de|của
+哪|nǎ|nào
+同学|tóngxué|bạn học
+家|jiā|nhà, gia đình
+零|líng|không (0)
+一|yī|một (1)
+二|èr|hai (2)
+两|liǎng|hai (đếm số lượng)
+三|sān|ba (3)
+四|sì|bốn (4)
+五|wǔ|năm (5)
+六|liù|sáu (6)
+七|qī|bảy (7)
+八|bā|tám (8)
+九|jiǔ|chín (9)
+十|shí|mười (10)
+有|yǒu|có
+没有|méiyǒu|không có
+几|jǐ|mấy
+岁|suì|tuổi
+多|duō|nhiều
+少|shǎo|ít
+年|nián|năm
+今年|jīnnián|năm nay
+明年|míngnián|năm sau
+去年|qùnián|năm ngoái
+了|le|rồi (trợ từ hoàn thành)
+会|huì|biết, sẽ
+听|tīng|nghe
+说|shuō|nói
+读|dú|đọc
+写|xiě|viết
+喜欢|xǐhuan|thích
+汉字|Hànzì|chữ Hán
+菜|cài|món ăn, rau
+做|zuò|làm
+吃|chī|ăn
+喝|hē|uống
+怎么|zěnme|thế nào, sao
+问|wèn|hỏi
+请问|qǐngwèn|xin hỏi
+请进|qǐng jìn|mời vào
+天|tiān|trời, ngày
+今天|jīntiān|hôm nay
+明天|míngtiān|ngày mai
+昨天|zuótiān|hôm qua
+号|hào|ngày (trong tháng), số
+月|yuè|tháng
+星期|xīngqī|tuần, thứ
+周末|zhōumò|cuối tuần
+去|qù|đi
+学校|xuéxiào|trường học
+看|kàn|xem, nhìn
+书|shū|sách
+想|xiǎng|muốn, nhớ
+饭|fàn|cơm
+米饭|mǐfàn|cơm (gạo)
+茶|chá|trà
+水|shuǐ|nước
+买|mǎi|mua
+卖|mài|bán
+日|rì|ngày, nhật
+周|zhōu|tuần
+走|zǒu|đi, đi bộ
+碗|wǎn|bát
+奶茶|nǎichá|trà sữa
+牛奶|niúnǎi|sữa bò
+杯子|bēizi|cái cốc
+杯|bēi|cốc, ly (lượng từ)
+面包|miànbāo|bánh mì
+饺子|jiǎozi|sủi cảo
+包子|bāozi|bánh bao
+早上|zǎoshang|buổi sáng sớm
+上午|shàngwǔ|buổi sáng
+中午|zhōngwǔ|buổi trưa
+下午|xiàwǔ|buổi chiều
+晚上|wǎnshang|buổi tối
+早|zǎo|sớm
+晚|wǎn|muộn, tối
+商店|shāngdiàn|cửa hàng
+些|xiē|một vài, một ít
+钱|qián|tiền
+多少|duōshao|bao nhiêu
+块|kuài|đồng (khẩu ngữ)
+元|yuán|nhân dân tệ (viết)
+毛|máo|hào (khẩu ngữ)
+角|jiǎo|hào (viết)
+分|fēn|xu; phút; phân
+猫|māo|mèo
+狗|gǒu|chó
+只|zhī|con (lượng từ động vật)
+条|tiáo|con, sợi (lượng từ vật dài)
+在|zài|ở, đang
+哪儿|nǎr|ở đâu
+这儿|zhèr|ở đây
+那儿|nàr|ở đó
+椅子|yǐzi|cái ghế
+桌子|zhuōzi|cái bàn
+把|bǎ|cái (lượng từ), cầm
+上面|shàngmiàn|phía trên
+下面|xiàmiàn|phía dưới
+里|lǐ|bên trong
+外|wài|bên ngoài
+前|qián|trước
+后|hòu|sau
+工作|gōngzuò|công việc, làm việc
+医院|yīyuàn|bệnh viện
+医生|yīshēng|bác sĩ
+工人|gōngrén|công nhân
+司机|sījī|tài xế
+公安|gōng'ān|công an
+老板|lǎobǎn|ông chủ
+电脑|diànnǎo|máy tính
+台|tái|cái, chiếc (máy móc)
+词典|cídiǎn|từ điển
+本|běn|quyển
+和|hé|và
+坐|zuò|ngồi, đi (xe)
+飞机|fēijī|máy bay
+火车|huǒchē|tàu hỏa
+能|néng|có thể
+现在|xiànzài|bây giờ
+点|diǎn|giờ; chấm
+小时|xiǎoshí|tiếng, giờ đồng hồ
+分钟|fēnzhōng|phút
+半|bàn|nửa, rưỡi
+刻|kè|15 phút
+差|chà|kém, thiếu
+时候|shíhou|lúc, khi
+回|huí|về
+电影|diànyǐng|phim
+电影院|diànyǐngyuàn|rạp chiếu phim
+住|zhù|ở, sống
+北京|Běijīng|Bắc Kinh
+上海|Shànghǎi|Thượng Hải
+胡志明|Húzhìmíng|Hồ Chí Minh
+河内|Hénèi|Hà Nội
+天气|tiānqì|thời tiết
+热|rè|nóng
+冷|lěng|lạnh
+下雨|xià yǔ|mưa
+季节|jìjié|mùa
+春天|chūntiān|mùa xuân
+夏天|xiàtiān|mùa hè
+秋天|qiūtiān|mùa thu
+冬天|dōngtiān|mùa đông
+怎么样|zěnmeyàng|thế nào
+小姐|xiǎojie|cô, tiểu thư
+来|lái|đến
+身体|shēntǐ|cơ thể, sức khỏe
+爱|ài|yêu
+水果|shuǐguǒ|trái cây
+咖啡|kāfēi|cà phê
+饭店|fàndiàn|nhà hàng, khách sạn
+酒店|jiǔdiàn|khách sạn
+酒|jiǔ|rượu
+啤酒|píjiǔ|bia
+聊天儿|liáotiānr|trò chuyện
+跟|gēn|với, theo
+喂|wèi|alo
+也|yě|cũng
+睡觉|shuìjiào|ngủ
+起床|qǐchuáng|thức dậy
+电视|diànshì|tivi
+电话|diànhuà|điện thoại
+打电话|dǎ diànhuà|gọi điện thoại
+给|gěi|cho, đưa
+吧|ba|nhé, đi (trợ từ)
+东西|dōngxi|đồ, đồ vật
+斤|jīn|cân (500g)
+苹果|píngguǒ|táo
+芒果|mángguǒ|xoài
+西瓜|xīguā|dưa hấu
+看见|kànjiàn|nhìn thấy
+先生|xiānsheng|ông, ngài
+女士|nǚshì|bà, quý bà
+开|kāi|mở, lái
+关|guān|đóng, tắt
+门|mén|cửa
+灯|dēng|đèn
+车|chē|xe
+开车|kāi chē|lái xe
+回来|huílai|trở về
+衣服|yīfu|quần áo
+件|jiàn|cái, chiếc (áo, việc)
+漂亮|piàoliang|đẹp
+帅|shuài|đẹp trai
+都|dōu|đều
+小学|xiǎoxué|tiểu học
+初中|chūzhōng|THCS
+高中|gāozhōng|THPT
+大学|dàxué|đại học
+爱好|àihào|sở thích
+足球|zúqiú|bóng đá
+踢足球|tī zúqiú|đá bóng
+羽毛球|yǔmáoqiú|cầu lông
+打羽毛球|dǎ yǔmáoqiú|chơi cầu lông
+音乐|yīnyuè|âm nhạc
+听音乐|tīng yīnyuè|nghe nhạc
+出租车|chūzūchē|taxi
+辆|liàng|chiếc (lượng từ xe)
+自行车|zìxíngchē|xe đạp
+骑|qí|cưỡi, đi (xe đạp, xe máy)
+一起|yìqǐ|cùng nhau
+对|duì|đúng
+游泳|yóuyǒng|bơi
+介绍|jièshào|giới thiệu
+旅游|lǚyóu|du lịch
+觉得|juéde|cảm thấy
+最|zuì|nhất
+要|yào|muốn, cần
+不想|bù xiǎng|không muốn
+不要|bú yào|đừng, không cần
+为什么|wèishénme|tại sao
+因为|yīnwèi|bởi vì
+运动|yùndòng|thể thao, vận động
+篮球|lánqiú|bóng rổ
+乒乓球|pīngpāngqiú|bóng bàn
+机票|jīpiào|vé máy bay
+车票|chēpiào|vé xe
+电影票|diànyǐngpiào|vé xem phim
+火车票|huǒchēpiào|vé tàu
+门票|ménpiào|vé vào cửa
+新|xīn|mới
+旧|jiù|cũ
+手机|shǒujī|điện thoại di động
+家庭|jiātíng|gia đình
+眼睛|yǎnjing|mắt
+上课|shàng kè|vào học, lên lớp
+下课|xià kè|tan học
+上班|shàng bān|đi làm
+下班|xià bān|tan ca
+生病|shēng bìng|bị bệnh
+每|měi|mỗi
+每...都|měi...dōu|mỗi... đều
+跑步|pǎobù|chạy bộ
+常|cháng|thường
+出|chū|ra
+出门|chūmén|ra ngoài
+出去|chūqù|đi ra
+出口|chūkǒu|lối ra
+出来|chūlái|ra đây
+出生|chūshēng|sinh ra
+出院|chūyuàn|xuất viện
+药|yào|thuốc
+吃药|chī yào|uống thuốc
+西药|xīyào|thuốc tây
+中药|zhōngyào|thuốc bắc
+可以|kěyǐ|có thể, được
+人口|rénkǒu|dân số
+春节|Chūnjié|Tết Nguyên đán
+民族|mínzú|dân tộc
+米|mǐ|mét
+公里|gōnglǐ|ki-lô-mét
+公斤|gōngjīn|ki-lô-gam
+知道|zhīdào|biết
+怎么走|zěnme zǒu|đi thế nào
+怎么去|zěnme qù|đi bằng cách nào
+这么|zhème|như thế này
+累|lèi|mệt
+休息|xiūxi|nghỉ ngơi
+时间|shíjiān|thời gian
+手表|shǒubiǎo|đồng hồ đeo tay
+千|qiān|nghìn
+万|wàn|mười nghìn
+亿|yì|trăm triệu
+报纸|bàozhǐ|báo
+送|sòng|tặng, tiễn
+等|děng|đợi
+瓶|píng|chai
+房间|fángjiān|phòng
+房子|fángzi|căn nhà
+丈夫|zhàngfu|chồng
+老公|lǎogōng|chồng (thân mật)
+妻子|qīzi|vợ
+老婆|lǎopo|vợ (thân mật)
+旁边|pángbiān|bên cạnh
+左边|zuǒbian|bên trái
+右边|yòubian|bên phải
+中间|zhōngjiān|ở giữa
+东边|dōngbian|phía đông
+西边|xībian|phía tây
+南边|nánbian|phía nam
+北边|běibian|phía bắc
+真|zhēn|thật, thật là
+颜色|yánsè|màu sắc
+粉色|fěnsè|màu hồng
+红色|hóngsè|màu đỏ
+橙色|chéngsè|màu cam
+黄色|huángsè|màu vàng
+绿色|lǜsè|màu xanh lá
+蓝色|lánsè|màu xanh dương
+紫色|zǐsè|màu tím
+棕色|zōngsè|màu nâu
+白色|báisè|màu trắng
+黑色|hēisè|màu đen
+祝|zhù|chúc
+过生日|guò shēngrì|tổ chức sinh nhật
+快乐|kuàilè|vui vẻ
+接|jiē|đón, nhận
+非常|fēicháng|vô cùng
+开始|kāishǐ|bắt đầu
+结束|jiéshù|kết thúc
+已经|yǐjīng|đã
+长|cháng|dài
+短|duǎn|ngắn
+头发|tóufa|tóc
+帮|bāng|giúp
+帮助|bāngzhù|giúp đỡ
+准备|zhǔnbèi|chuẩn bị
+就|jiù|thì, liền
+才|cái|mới (muộn)
+鱼|yú|cá
+肉|ròu|thịt
+汤|tāng|canh, súp
+还|hái|vẫn còn
+不错|búcuò|không tệ, khá tốt
+考试|kǎoshì|thi, kỳ thi
+意思|yìsi|ý nghĩa
+以前|yǐqián|trước đây
+以后|yǐhòu|sau này
+聪明|cōngming|thông minh
+学外语|xué wàiyǔ|học ngoại ngữ
+画画|huà huà|vẽ tranh
+唱歌|chàng gē|hát
+跳舞|tiào wǔ|nhảy múa
+玩游戏|wán yóuxì|chơi game
+吃美食|chī měishí|ăn món ngon
+散步|sànbù|đi dạo
+做瑜伽|zuò yújiā|tập yoga
+逛街|guàng jiē|đi dạo phố
+下棋|xià qí|chơi cờ
+弹钢琴|tán gāngqín|chơi đàn piano
+感兴趣|gǎn xìngqù|hứng thú
+除了|chúle|ngoài ra
+次|cì|lần
+门口|ménkǒu|cửa ra vào
+羊肉|yángròu|thịt cừu
+牛肉|niúròu|thịt bò
+猪肉|zhūròu|thịt heo
+鸡肉|jīròu|thịt gà
+面条|miàntiáo|mì sợi
+鸡蛋汤|jīdàn tāng|canh trứng
+所以|suǒyǐ|cho nên
+经常|jīngcháng|thường xuyên
+不常|bù cháng|không thường
+健身|jiànshēn|tập gym
+教室|jiàoshì|phòng học
+机场|jīchǎng|sân bay
+公园|gōngyuán|công viên
+颐和园|Yíhéyuán|Di Hòa Viên
+路|lù|con đường
+走路|zǒulù|đi bộ
+公司|gōngsī|công ty
+远|yuǎn|xa
+近|jìn|gần
+离|lí|cách (khoảng cách)
+公共汽车|gōnggòng qìchē|xe buýt
+打车|dǎ chē|bắt taxi
+慢|màn|chậm
+快|kuài|nhanh
+懂|dǒng|hiểu
+过|guò|qua; đã từng
+到|dào|đến
+再|zài|lại, nữa
+事情|shìqing|sự việc
+让|ràng|để, bảo
+告诉|gàosu|nói cho biết
+找|zhǎo|tìm
+服务员|fúwùyuán|nhân viên phục vụ
+点菜|diǎn cài|gọi món
+便宜|piányi|rẻ
+贵|guì|đắt
+但是|dànshì|nhưng
+还是|háishi|hay là; vẫn
+一共|yígòng|tổng cộng
+错|cuò|sai
+完|wán|xong, hết
+从|cóng|từ
+第|dì|thứ (số thứ tự)
+希望|xīwàng|hy vọng
+失望|shīwàng|thất vọng
+将来|jiānglái|tương lai
+作业|zuòyè|bài tập
+问题|wèntí|câu hỏi, vấn đề
+欢迎|huānyíng|hoan nghênh
+护士|hùshi|y tá
+秘书|mìshū|thư ký
+经理|jīnglǐ|giám đốc
+职员|zhíyuán|nhân viên
+厨师|chúshī|đầu bếp
+收银员|shōuyínyuán|thu ngân
+画家|huàjiā|họa sĩ
+演员|yǎnyuán|diễn viên
+歌手|gēshǒu|ca sĩ
+警察|jǐngchá|cảnh sát
+快递员|kuàidìyuán|shipper
+工程师|gōngchéngshī|kỹ sư
+记者|jìzhě|phóng viên
+摄影师|shèyǐngshī|nhiếp ảnh gia
+导演|dǎoyǎn|đạo diễn
+会计|kuàijì|kế toán
+报告|bàogào|báo cáo
+农民|nóngmín|nông dân
+保安|bǎo'ān|bảo vệ
+打算|dǎsuàn|dự định
+认真|rènzhēn|nghiêm túc
+友好|yǒuhǎo|thân thiện
+超市|chāoshì|siêu thị
+银行|yínháng|ngân hàng
+成为|chéngwéi|trở thành
+梦想|mèngxiǎng|ước mơ
+有名|yǒumíng|nổi tiếng
+辛苦|xīnkǔ|vất vả
+毕业|bìyè|tốt nghiệp
+当|dāng|làm (nghề), trở thành
+负责|fùzé|phụ trách
+主要|zhǔyào|chủ yếu
+销售|xiāoshòu|bán hàng
+营销|yíngxiāo|marketing
+会议|huìyì|cuộc họp
+价格|jiàgé|giá cả
+爱情|àiqíng|tình yêu
+七情|qīqíng|bảy loại cảm xúc
+课|kè|bài học, tiết học
+别|bié|đừng
+香蕉|xiāngjiāo|chuối
+葡萄|pútao|nho
+橘子|júzi|quýt
+草莓|cǎoméi|dâu tây
+洗|xǐ|rửa, giặt
+真的|zhēn de|thật sự
+明白|míngbai|hiểu
+工资|gōngzī|tiền lương
+男|nán|nam
+女|nǚ|nữ
+孩子|háizi|trẻ con
+比|bǐ|so với
+地毯|dìtǎn|thảm
+剪刀|jiǎndāo|cái kéo
+白板|báibǎn|bảng trắng
+书包|shūbāo|cặp sách
+说话|shuōhuà|nói chuyện
+可能|kěnéng|có lẽ, có thể
+姓|xìng|họ
+用|yòng|dùng
+不用|búyòng|không cần
+正在|zhèngzài|đang
+得|de|trợ từ bổ ngữ mức độ
+雪|xuě|tuyết
+度|dù|độ
+温度|wēndù|nhiệt độ
+气温|qìwēn|nhiệt độ không khí
+零下|língxià|dưới 0 độ
+穿|chuān|mặc
+进|jìn|vào
+手|shǒu|tay
+拿|ná|cầm, lấy
+班|bān|lớp
+笑|xiào|cười
+哭|kū|khóc
+懂事|dǒngshì|hiểu chuyện
+厘米|límǐ|xen-ti-mét
+整天|zhěngtiān|cả ngày
+打网球|dǎ wǎngqiú|chơi tennis
+又|yòu|lại; vừa... vừa...
+重|zhòng|nặng
+铅笔|qiānbǐ|bút chì
+久|jiǔ|lâu
+宾馆|bīnguǎn|khách sạn
+一直|yìzhí|thẳng; luôn luôn
+拐|guǎi|rẽ
+往|wǎng|hướng về
+十字路口|shízì lùkǒu|ngã tư
+丁字路口|dīngzì lùkǒu|ngã ba
+躺|tǎng|nằm
+着|zhe|đang (trợ từ)
+网|wǎng|mạng, lưới
+购物|gòuwù|mua sắm
+中心|zhōngxīn|trung tâm
+打折|dǎzhé|giảm giá
+减价|jiǎnjià|hạ giá
+节日|jiérì|ngày lễ
+商品|shāngpǐn|hàng hóa
+产品|chǎnpǐn|sản phẩm
+比较|bǐjiào|khá, tương đối; so sánh
+质量|zhìliàng|chất lượng
+鞋子|xiézi|giày
+适合|shìhé|phù hợp
+舒服|shūfu|thoải mái
+包|bāo|túi
+尺码|chǐmǎ|cỡ, size
+现金付款|xiànjīn fùkuǎn|trả tiền mặt
+刷卡付款|shuākǎ fùkuǎn|quẹt thẻ
+讨价还价|tǎojià huánjià|mặc cả
+发票|fāpiào|hóa đơn
+换货|huàn huò|đổi hàng
+免费送货|miǎnfèi sòng huò|giao hàng miễn phí
+优惠|yōuhuì|ưu đãi
+无聊|wúliáo|chán
+有意思|yǒu yìsi|thú vị
+虽然|suīrán|tuy rằng
+食物|shíwù|thức ăn
+玩儿|wánr|chơi
+遍|biàn|lượt, lần (từ đầu đến cuối)
+晴|qíng|trời nắng
+阴|yīn|trời âm u
+日子|rìzi|ngày tháng
+就要|jiùyào|sắp
+吃年夜饭|chī niányèfàn|ăn cơm tất niên
+吃团圆饭|chī tuányuánfàn|ăn bữa sum họp
+拜年|bàinián|chúc Tết
+红包|hóngbāo|lì xì
+压岁钱|yāsuìqián|tiền mừng tuổi
+压力|yālì|áp lực
+火车站|huǒchēzhàn|ga tàu
+站|zhàn|trạm, ga
+更|gèng|càng, hơn nữa
+没想到|méi xiǎngdào|không ngờ
+星期天|xīngqītiān|chủ nhật
+美女|měinǚ|người đẹp
+帅哥|shuàigē|anh chàng đẹp trai
+上边|shàngbian|phía trên
+下边|xiàbian|phía dưới
+大夫|dàifu|bác sĩ (khẩu ngữ)
+太...了|tài...le|quá... rồi`;
+let all=RAW.split("\n").map(l=>l.split("|")),deck=all.slice(),i=0,known=new Set(),onlyNew=false;
+const $=id=>document.getElementById(id),card=$("card");
+function show(){
+ if(!deck.length){$("han").textContent="🎉";$("han2").textContent="";$("py").textContent="Bạn đã thuộc hết!";$("vi").textContent="";$("cnt").textContent="0 thẻ";card.classList.remove("f");return}
+ i=(i+deck.length)%deck.length;const c=deck[i];
+ card.classList.remove("f");
+ $("han").textContent=c[0];$("han2").textContent=c[0];$("py").textContent=c[1];$("vi").textContent=c[2];
+ $("cnt").textContent=(i+1)+" / "+deck.length;
+ $("known").textContent="Đã thuộc "+known.size+" / "+all.length;
+ $("pg").style.width=(known.size/all.length*100)+"%";
+ $("ok").classList.toggle("on",known.has(c[0]));
+}
+function build(){deck=onlyNew?all.filter(c=>!known.has(c[0])):all.slice();i=0;show()}
+const flip=()=>card.classList.toggle("f");
+card.onclick=flip;
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight"){i++;show()}else if(e.key==="ArrowLeft"){i--;show()}});
+$("next").onclick=()=>{i++;show()};$("prev").onclick=()=>{i--;show()};
+$("ok").onclick=()=>{if(!deck.length)return;const k=deck[i][0];known.has(k)?known.delete(k):known.add(k);if(known.has(k)){i++}show()};
+$("shuf").onclick=()=>{for(let j=deck.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[deck[j],deck[r]]=[deck[r],deck[j]]}i=0;show()};
+$("only").onclick=()=>{onlyNew=!onlyNew;$("only").classList.toggle("on",onlyNew);build()};
+$("rst").onclick=()=>{known.clear();onlyNew=false;$("only").classList.remove("on");build()};
+let store={profiles:{},last:null,log:[],fbl:[]},cur=null,delArm=false,pdb=null,applying=false,wt=null,wn=null;
+try{const r=localStorage.getItem("hv-flash");if(r){store=JSON.parse(r);store.profiles=store.profiles||{}}}catch(e){}
+function persist(){if(pdb)return;try{localStorage.setItem("hv-flash",JSON.stringify(store))}catch(e){}}
+const pid=n=>"p"+[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,"0")).join("");
+function doPush(){if(!pdb||!wn)return;const n=wn,d=store.profiles[n];wn=null;if(!d)return;
+ pdb.doc("profiles/"+pid(n)).set({name:n,known:d.known,last:d.last,li:d.li,only:d.only,t:Date.now()}).catch(()=>{$("note").hidden=false;$("note").textContent="Không lưu được lên máy chủ. Hãy tải lại trang."})}
+function flush(){if(wt){clearTimeout(wt);wt=null;doPush()}}
+function save(){if(!cur||applying)return;store.profiles[cur]={known:[...known],last:deck[i]?deck[i][0]:null,li:deck[i]?all.indexOf(deck[i]):-1,only:onlyNew};store.last=cur;
+ if(pdb){wn=cur;clearTimeout(wt);wt=setTimeout(()=>{wt=null;doPush()},300)}else persist()}
+function setCurrent(n){if(pdb)pdb.doc("current/"+(meId||"anon")).set({name:n,t:Date.now()}).catch(()=>{})}
+function delProfile(n){if(pdb){pdb.doc("profiles/"+pid(n)).delete().catch(()=>{});setCurrent("")}}
+const _show=show;show=function(){_show();save();upd();if(lkind==="c")renderC()};
+function upd(){const w=deck[i]?deck[i][0]:"";$("lc").textContent="Nhận xét ("+((fb[w]||[]).length+(store.fbl||[]).filter(c=>c.w===w).length)+")";$("lk").textContent="Đã thuộc ("+known.size+")";$("lu").textContent="Chưa thuộc ("+(all.length-known.size)+")"}
+let lkind=null;
+function closeList(){lkind=null;$("lst").hidden=true;$("cp").hidden=true}
+function openList(kind){
+ if(lkind===kind){closeList();return}
+ lkind=kind;$("cp").hidden=true;const items=all.filter(c=>known.has(c[0])===(kind==="k"));
+ $("lt").textContent=(kind==="k"?"Đã thuộc: ":"Chưa thuộc: ")+items.length+" / "+all.length+" từ";
+ const b=$("lb");b.textContent="";
+ if(!items.length)b.textContent="Chưa có từ nào.";
+ items.forEach(c=>{const r=document.createElement("button");r.className="it";[["h",c[0]],["p",c[1]],["v",c[2]]].forEach(([k,t])=>{const s=document.createElement("span");s.className=k;s.textContent=t;r.appendChild(s)});r.onclick=()=>{onlyNew=false;$("only").classList.remove("on");deck=all.slice();i=deck.indexOf(c);closeList();show();window.scrollTo(0,0)};b.appendChild(r)});
+ $("lst").hidden=false;$("lst").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("lk").onclick=()=>openList("k");$("lu").onclick=()=>openList("u");$("lx").onclick=closeList;
+function logEv(a,n){const e={t:Date.now(),a:a,n:n};if(dbx){dbx.collection("log").add(e).catch(()=>{})}else{store.log=store.log||[];store.log.push(e);persist()}}
+function openLog(){
+ if(lkind==="g"){closeList();return}
+ lkind="g";$("cp").hidden=true;const L=(store.log||[]).concat(allC().map(c=>({t:c.t,a:"cm",n:c.w,x:(c.f?c.f+": ":"")+c.text,u:c.em||names[c.uid]||(c.uid===meId?"Bạn":"Người dùng")}))).sort((a,b)=>b.t-a.t);
+ $("lt").textContent="Lịch sử: "+L.length+" mục (thêm/xóa người học, nhận xét)";
+ const b=$("lb");b.textContent="";
+ if(!L.length)b.textContent="Chưa có lịch sử.";
+ L.forEach(e=>{const r=document.createElement("div");r.className="it";
+  const a=document.createElement("span");a.className="h";a.style.cssText="font-family:inherit;font-size:15px;font-weight:600";a.textContent=e.a==="add"?"Thêm":e.a==="cm"?"Nhận xét":"Xóa";
+  const n=document.createElement("span");n.className="p";n.textContent=e.a==="cm"?e.n+" · "+e.u+": "+e.x:e.n;
+  const t=document.createElement("span");t.className="v";t.textContent=new Date(e.t).toLocaleString("vi-VN");
+  r.append(a,n,t);b.appendChild(r)});
+ $("lst").hidden=false;$("lst").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("lg").onclick=openLog;
+let fb={},names={},meId=null,dbx=null;
+const when=t=>new Date(t).toLocaleString("vi-VN");
+function evRow(b,main,sub){const d=document.createElement("div");d.className="ev";d.textContent=main;const s=document.createElement("small");s.textContent=sub;d.appendChild(s);b.appendChild(d)}
+function renderC(){
+ const w=deck[i]?deck[i][0]:"";const list=(fb[w]||[]).concat((store.fbl||[]).filter(c=>c.w===w)).sort((a,b)=>b.t-a.t);
+ $("lt").textContent="Nhận xét cho "+w+" ("+list.length+")";
+ const b=$("lb");b.textContent="";if(!list.length)b.textContent="Chưa có nhận xét nào.";
+ list.forEach(c=>evRow(b,(c.f?c.f+": ":"")+c.text,(c.em||names[c.uid]||(c.uid===meId?"Bạn":"Người dùng"))+" · "+when(c.t)));
+}
+function openC(){if(lkind==="c"){closeList();return}lkind="c";$("cp").hidden=false;$("ce").hidden=true;$("lst").hidden=false;renderC();$("lst").scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("lc").onclick=openC;
+function allC(){const o=[];Object.values(fb).forEach(l=>l.forEach(c=>o.push(c)));return o.concat(store.fbl||[])}
+function openS(){
+ if(lkind==="s"){closeList();return}
+ lkind="s";$("cp").hidden=true;
+ const g={};allC().forEach(c=>{const f=c.f||"Khác";const x=g[c.w]=g[c.w]||{n:0,t:{},last:0};x.n++;x.t[f]=(x.t[f]||0)+1;x.last=Math.max(x.last,c.t)});
+ const ks=Object.keys(g).sort((a,b)=>g[b].n-g[a].n||g[b].last-g[a].last);
+ $("lt").textContent="Tổng hợp nhận xét: "+ks.length+" chữ / "+ks.reduce((s,k)=>s+g[k].n,0)+" nhận xét";
+ const b=$("lb");b.textContent="";if(!ks.length)b.textContent="Chưa có nhận xét nào.";
+ ks.forEach(k=>{const c=all.find(x=>x[0]===k)||[k,"",""];const r=document.createElement("button");r.className="it";
+  [["h",k],["p",c[1]+" · "+g[k].n+" nhận xét"],["v",Object.entries(g[k].t).map(([f,n])=>f+" ×"+n).join(", ")]].forEach(([q,t])=>{const s=document.createElement("span");s.className=q;s.textContent=t;r.appendChild(s)});
+  r.onclick=()=>{onlyNew=false;$("only").classList.remove("on");deck=all.slice();i=Math.max(0,deck.indexOf(c));closeList();show();openC();window.scrollTo(0,0)};b.appendChild(r)});
+ $("lst").hidden=false;$("lst").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("ls").onclick=openS;
+$("lr").onclick=()=>{const j=all.findIndex(c=>!known.has(c[0]));if(j<0)return;onlyNew=false;$("only").classList.remove("on");deck=all.slice();i=j;closeList();show();window.scrollTo(0,0)};
+addEventListener("pagehide",()=>{save();flush()});document.addEventListener("visibilitychange",()=>{save();if(document.hidden)flush()});
+$("cs").onclick=async()=>{const w=deck[i]?deck[i][0]:"",t=$("ct").value.trim();if(!t||!w)return;if(!dbx||!meId){const em=cur||"Bạn";store.fbl=store.fbl||[];store.fbl.push({w,em,f:$("cf").value,text:t.slice(0,300),t:Date.now()});persist();$("ct").value="";$("cx").textContent="Đã lưu trên máy này.";upd();renderC();return}try{await dbx.collection("fb").add({w,uid:meId,f:$("cf").value,text:t.slice(0,300),t:Date.now()});$("ct").value="";$("cx").textContent="Đã gửi."}catch(e){$("cx").textContent="Không gửi được. Hãy thử lại sau."}};
+async function resolveN(){try{const u=await claude.use("user");const ids=[...new Set(Object.values(fb).flat().map(c=>c.uid))];if(!u||!ids.length)return;const ps=await u.profiles(ids);ids.forEach(id=>{const p=ps[id];names[id]=p?(p.email||p.name||""):""});if(lkind==="c")renderC()}catch(e){}}
+(async()=>{
+ let first=true,timer=setTimeout(()=>{if(first&&!pdb)local()},10000);
+ function local(){first=false;if(store.last&&store.profiles[store.last])load(store.last);else render();
+  $("note").hidden=false;$("note").textContent="Chưa kết nối máy chủ: tiến độ chỉ lưu trên máy này. Hãy đăng nhập claude.ai rồi mở lại link để đồng bộ giữa các máy."}
+ try{
+  if(!window.claude)return local();
+  const u=await claude.use("user"),d=await claude.use("db");
+  if(!d)return local();
+  if(u)meId=await u.id();dbx=d;pdb=d;
+  store.profiles={};store.log=[];store.fbl=[];
+  let gotP=false,gotM=false,curName=null;
+  const auto=()=>{if(!first||!gotP||!gotM)return;first=false;clearTimeout(timer);
+   if(curName&&store.profiles[curName])load(curName);else{show();render()}};
+  d.collection("profiles").onSnapshot(s=>{
+   const seen=new Set();
+   s.docs.forEach(x=>{const v=x.data();if(!v||!v.name)return;seen.add(v.name);
+    if(v.name!==cur){store.profiles[v.name]={known:v.known||[],last:v.last,li:v.li,only:!!v.only}}
+    else if(!x.metadata.hasPendingWrites&&JSON.stringify(v.known||[])!==JSON.stringify([...known])&&!wt){
+     applying=true;try{const w=deck[i]&&deck[i][0];known=new Set(v.known||[]);deck=onlyNew?all.filter(c=>!known.has(c[0])):all.slice();i=Math.max(0,deck.findIndex(c=>c[0]===w));show()}finally{applying=false}}});
+   if(!s.metadata.fromCache)Object.keys(store.profiles).forEach(n=>{if(!seen.has(n)&&n!==cur)delete store.profiles[n]});
+   gotP=true;auto();render()},()=>{});
+  d.doc("current/"+(meId||"anon")).onSnapshot(x=>{const v=x.exists?x.data():null;curName=v&&v.name||null;gotM=true;auto()},()=>{gotM=true;auto()});
+  d.collection("log").onSnapshot(s=>{store.log=s.docs.map(x=>x.data());if(lkind==="g"){lkind=null;openLog()}},()=>{});
+  d.collection("fb").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const v=x.data();(m[v.w]=m[v.w]||[]).push(v)});fb=m;upd();if(lkind==="c")renderC();resolveN()},()=>{});
+ }catch(e){local()}
+})();
+function render(){
+ const pf=$("pf");pf.textContent="";
+ Object.keys(store.profiles).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.className=n===cur?"on":"";b.onclick=()=>{delArm=false;load(n);setCurrent(n)};pf.appendChild(b)});
+ const p=document.createElement("button");p.textContent="+";p.setAttribute("aria-label","Thêm người học");p.onclick=()=>{$("add").hidden=!$("add").hidden;if(!$("add").hidden)$("nm").focus()};pf.appendChild(p);
+ if(cur){const d=document.createElement("button");d.textContent=delArm?"Bấm lại để xóa "+cur:"Xóa";d.onclick=()=>{if(!delArm){delArm=true;render();return}logEv("del",cur);delProfile(cur);delete store.profiles[cur];cur=null;store.last=null;delArm=false;persist();known=new Set();onlyNew=false;$("only").classList.remove("on");build();render()};pf.appendChild(d)}
+ $("note").hidden=!!cur;document.body.classList.toggle("nouser",!cur);
+}
+function load(n){cur=n;const d=store.profiles[n];known=new Set(d.known||[]);onlyNew=!!d.only;$("only").classList.toggle("on",onlyNew);deck=onlyNew?all.filter(c=>!known.has(c[0])):all.slice();const t=d.li>=0?all[d.li]:null;i=Math.max(0,t?deck.indexOf(t):deck.findIndex(c=>c[0]===d.last));show();render()}
+function add(){const n=$("nm").value.trim().slice(0,20);if(!n)return;if(!store.profiles[n]){store.profiles[n]={known:[],last:null,only:false};logEv("add",n)}$("nm").value="";$("add").hidden=true;load(n);setCurrent(n)}
+$("addok").onclick=add;$("nm").onkeydown=e=>{if(e.key==="Enter")add()};
+show();render();
+</script>
+</body>
+</html>
